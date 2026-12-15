@@ -57,7 +57,7 @@ included with the release distribution. Manta can also be installed
 and run on OS X. Please see the [installation instructions](docs/userGuide/installation.md)
 for full build and installation details of all supported cases.
 
-[releases]:https://github.com/Illumina/manta/releases
+[releases]:https://github.com/pezy-computing/Manta-python3/releases
 
 
 Data Analysis and Interpretation
