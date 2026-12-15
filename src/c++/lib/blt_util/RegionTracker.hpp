@@ -31,6 +31,11 @@
 // boost 1.58
 // and described here: https://svn.boost.org/trac10/ticket/12126
 #include "boost/serialization/serialization.hpp"
+#include "boost/version.hpp"
+#if BOOST_VERSION >= 107400
+// New in boost 1.74, whose set.hpp uses it without including it.
+#include "boost/serialization/library_version_type.hpp"
+#endif
 #include "boost/serialization/set.hpp"
 
 #include <iosfwd>
