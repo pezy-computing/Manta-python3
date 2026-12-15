@@ -169,10 +169,12 @@ add_custom_command(
     COMMENT "Unpacking pyflow")
 
 if (PYTHONINTERP_FOUND)
-    set (PYFLOW_DEPENDS "${PYFLOW_SCRIPT}c")
+    # A stamp rather than pyflow.pyc, which python3 writes under __pycache__.
+    set (PYFLOW_DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/pyflow_compile.stamp")
     add_custom_command(
-        OUTPUT ${PYFLOW_SCRIPT}c
+        OUTPUT ${PYFLOW_DEPENDS}
         COMMAND ${PYTHON_EXECUTABLE} -m compileall -q "${PYFLOW_DIR}/src"
+        COMMAND ${CMAKE_COMMAND} -E touch "${PYFLOW_DEPENDS}"
         DEPENDS ${PYFLOW_SCRIPT}
         COMMENT "Building pyflow")
 endif()

@@ -52,7 +52,7 @@ if __name__=='__main__':
 
     firstBam = ""
     fileCount = 0
-    fpList = open(bamListFile, 'wb')
+    fpList = open(bamListFile, 'w')
     for bam in glob(bamMask):
         fpList.write(bam + "\n")
 

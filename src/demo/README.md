@@ -7,7 +7,7 @@ workflow. To run the demonstration, run the demo script found in the
 installation bin directory:
 
 ```
-python ${MANTA_INSTALL_PATH}/bin/runMantaWorkflowDemo.py
+python3 ${MANTA_INSTALL_PATH}/bin/runMantaWorkflowDemo.py
 ```
 
 This script creates a `MantaDemoAnalysis` directory under the current

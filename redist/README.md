@@ -21,3 +21,10 @@ in samtools has been removed.
 
 cmake-modules-c99fd3 modified to show git describe --dirty
 
+### pyflow
+
+GitHub archive of Illumina/pyflow commit afd50cb7 (python3 branch).
+`utcfromtimestamp()` has been replaced because on python 3.12+ its
+DeprecationWarning reaches the task wrapper's stderr, which pyflow
+treats as a task failure.
+

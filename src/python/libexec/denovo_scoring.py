@@ -58,8 +58,8 @@ def process_vcf(vcfFile, probandID,
     outFile = join(dataDir, filePrefix+".de_novo.vcf")
     statsFile = join(dataDir, filePrefix+".de_novo.stats.txt")
 
-    fpOut = open(outFile, 'wb')
-    fpStats = open(statsFile, 'wb')
+    fpOut = open(outFile, 'w')
+    fpStats = open(statsFile, 'w')
 
     countPassed = 0
     countFiltered = 0
@@ -73,7 +73,7 @@ def process_vcf(vcfFile, probandID,
     fatherIx = -1
     motherIx = -1
 
-    fpVcf = open(vcfFile, 'rb')
+    fpVcf = open(vcfFile, 'r')
     for line in fpVcf:
         if line[0] == '#':
             if not(isFormatAdded) and (line[:8] == "##FORMAT"):
@@ -161,8 +161,7 @@ def process_vcf(vcfFile, probandID,
     fpStats.write("# of passed SVs: %s\n" % (countPassed))
     fpStats.write("# of filtered SVs: %s\n" % (countFiltered))
     fpStats.write("probandGT-fatherGT-motherGT\tcounts\n")
-    genotypes = consistencyDict.keys()
-    genotypes.sort()
+    genotypes = sorted(consistencyDict.keys())
     for gt in genotypes:
         fpStats.write("%s\t%s\n" % (gt, consistencyDict[gt]))
     fpStats.close()

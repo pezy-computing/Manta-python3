@@ -171,7 +171,7 @@ see the `builderImage` variable.
 
 ## Coding Guidelines
 
-Supported project languages are C++11 for core methods development and python3 (3.6+) for workflow and scripting support.
+Supported project languages are C++11 for core methods development and python3 (3.7+) for workflow and scripting support.
 
 ### Source formatting
 

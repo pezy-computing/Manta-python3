@@ -34,6 +34,7 @@ file(GLOB PYTHON_FILES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "${CMAKE_CURRENT_SOU
 foreach(PYTHON_FILE ${PYTHON_FILES})
     if (NOT ${PYTHON_FILE} STREQUAL ${BUILD_CONFIG_PY})
         configure_file("${CMAKE_CURRENT_SOURCE_DIR}/${PYTHON_FILE}" "${PYSTAGE_DIR}/${PYTHON_FILE}" @ONLY)
+        list(APPEND STAGED_PYTHON_FILES "${PYSTAGE_DIR}/${PYTHON_FILE}")
     endif ()
 endforeach()
 
@@ -58,19 +59,19 @@ if (PYTHONINTERP_FOUND)
     # (1) build-time error-checking (primarily)
     # (2) faster run-time response (in theory??? -- I don't observe)
     #
-    file(GLOB STAGED_PYTHON_FILES "${PYSTAGE_DIR}/*.py")
-    foreach(PYFILE ${STAGED_PYTHON_FILES})
-        list(APPEND STAGED_PYTHONC_FILES "${PYFILE}c")
-    endforeach()
-
+    # A stamp rather than the .pyc files, which python3 writes under __pycache__.
+    # BUILD_CONFIG_PY is not a dependency because it is rewritten on every build.
+    set(PYTHONLIB_COMPILE_STAMP "${CMAKE_CURRENT_BINARY_DIR}/pythonlib_compile.stamp")
     add_custom_command(
-        OUTPUT ${STAGED_PYTHONC_FILES}
+        OUTPUT ${PYTHONLIB_COMPILE_STAMP}
         COMMAND ${PYTHON_EXECUTABLE} -m compileall -q ${PYSTAGE_DIR}
+        COMMAND ${CMAKE_COMMAND} -E touch ${PYTHONLIB_COMPILE_STAMP}
+        DEPENDS ${STAGED_PYTHON_FILES}
         COMMENT "Compiling python library source")
 
     set(THIS_PYTHONLIB_COMPILE "${THIS_PROJECT_NAME}_pythonlib_compile")
     add_custom_target(${THIS_PYTHONLIB_COMPILE} ALL
-        DEPENDS ${STAGED_PYTHONC_FILES}
+        DEPENDS ${PYTHONLIB_COMPILE_STAMP}
         DEPENDS ${PY_BUILD_CONFIG_TARGET})
 endif ()
 

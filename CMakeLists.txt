@@ -130,7 +130,8 @@ find_package(PythonInterp 3 QUIET)
 if (NOT PYTHONINTERP_FOUND)
     message (WARNING "No python3 interpreter found, disabling optional python build and installation components. Installed workflow requires python3 interpreter to run.")
 else()
-    set (MINIMUM_PYTHON_VERSION "3.6")
+    # 3.7+ for UTF-8 mode: cleanPyEnv() sets LC_ALL=C, under which 3.6 fails on non-ASCII paths.
+    set (MINIMUM_PYTHON_VERSION "3.7")
     if (${PYTHON_VERSION_STRING} VERSION_LESS ${MINIMUM_PYTHON_VERSION})
         message (WARNING
             "Python3 interpretor must be at least version (${MINIMUM_PYTHON_VERSION}). Found version ${PYTHON_VERSION_STRING} at '${PYTHON_EXECUTABLE}'."

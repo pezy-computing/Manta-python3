@@ -55,7 +55,7 @@ def getOverlapCallRegions(params, genomeRegion) :
 
     \return a list of overlapping genomic regions for calling
     """
-    import locale,subprocess
+    import subprocess
 
     subregions = []
 
@@ -66,7 +66,7 @@ def getOverlapCallRegions(params, genomeRegion) :
 
     # get overlapping subregions
     tabixCmd = [params.tabixBin, params.callRegionsBed, genomeRegionStr]
-    proc = subprocess.Popen(tabixCmd, stdout=subprocess.PIPE, encoding=locale.getpreferredencoding())
+    proc = subprocess.Popen(tabixCmd, stdout=subprocess.PIPE, universal_newlines=True)
     for line in proc.stdout:
         # format check of the bed file
         words = line.strip().split()
@@ -128,14 +128,17 @@ def getCallRegions(params) :
     callChromList = []
     chromIsSkipped2 = set(params.chromOrder)
 
-    for chrom in getTabixChromSet(params.tabixBin, params.callRegionsBed) :
+    bedChromSet = getTabixChromSet(params.tabixBin, params.callRegionsBed)
+    for chrom in bedChromSet :
         if chrom not in params.chromOrder:
             raise Exception("Unexpected chromosome '%s' in the bed file of call regions %s " %
                             (chrom, params.callRegionsBed))
 
+    # Not set order: python3 randomizes it per process, which changes task grouping and therefore the calls.
+    for chrom in params.chromOrder :
+        if chrom not in bedChromSet : continue
         callChromList.append(chrom)
-        if chrom in chromIsSkipped2 :
-            chromIsSkipped2.remove(chrom)
+        chromIsSkipped2.remove(chrom)
 
     if params.genomeRegionList is None :
         chromIsSkipped = chromIsSkipped2
