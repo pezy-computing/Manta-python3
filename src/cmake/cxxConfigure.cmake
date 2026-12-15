@@ -211,16 +211,8 @@ endif ()
 ##
 ## set static linking of standard libraries for binary redistribution:
 ##
-set (IS_STANDARD_STATIC FALSE)
-if     (${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU")
-    if (NOT (${COMPILER_VERSION} VERSION_LESS "4.5"))
-        set (IS_STANDARD_STATIC TRUE)
-    endif ()
-elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL "Intel")
-    set (IS_STANDARD_STATIC TRUE)
-endif ()
-
-if (${IS_STANDARD_STATIC})
+# Not for GCC: libstdc++.a is often not installed (e.g. AlmaLinux 9).
+if (${CMAKE_CXX_COMPILER_ID} STREQUAL "Intel")
     append_args (CMAKE_EXE_LINKER_FLAGS "-static-libgcc -static-libstdc++")
 endif ()
 

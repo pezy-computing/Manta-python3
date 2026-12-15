@@ -100,7 +100,7 @@ possible for Visual Studio users. See the [developer guide][DeveloperGuide] for 
 
 ##### CentOS 7
 
-    yum install -y tar bzip2 make gcc gcc-c++ libstdc++-static zlib-devel
+    yum install -y tar bzip2 make gcc gcc-c++ zlib-devel
 
 ##### CentOS 6
 
