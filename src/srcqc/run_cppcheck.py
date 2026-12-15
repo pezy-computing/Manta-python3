@@ -21,6 +21,7 @@
 # if cppcheck is found, run it on all c++ and return an error for *any* warning message:
 
 
+import locale
 import os
 import sys
 import subprocess
@@ -44,7 +45,7 @@ def getCppcheckVersion() :
     return the cppcheck version number, or None if version cannot be obtained.
     """
 
-    proc=subprocess.Popen(["cppcheck","--version"],stdout=subprocess.PIPE)
+    proc=subprocess.Popen(["cppcheck","--version"],stdout=subprocess.PIPE,encoding=locale.getpreferredencoding())
     lines = proc.stdout.readlines()
     if len(lines) == 0 : return None
     return lines[0].split()[1]
@@ -196,7 +197,7 @@ def main() :
 
     checkCmd.append(srcRoot)
 
-    proc = subprocess.Popen(checkCmd, stderr=subprocess.PIPE)
+    proc = subprocess.Popen(checkCmd, stderr=subprocess.PIPE, encoding=locale.getpreferredencoding())
 
     includeError="Cppcheck cannot find all the include files"
 

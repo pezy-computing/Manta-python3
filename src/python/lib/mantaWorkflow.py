@@ -55,7 +55,7 @@ def getOverlapCallRegions(params, genomeRegion) :
 
     \return a list of overlapping genomic regions for calling
     """
-    import subprocess
+    import locale,subprocess
 
     subregions = []
 
@@ -66,7 +66,7 @@ def getOverlapCallRegions(params, genomeRegion) :
 
     # get overlapping subregions
     tabixCmd = [params.tabixBin, params.callRegionsBed, genomeRegionStr]
-    proc = subprocess.Popen(tabixCmd, stdout=subprocess.PIPE)
+    proc = subprocess.Popen(tabixCmd, stdout=subprocess.PIPE, encoding=locale.getpreferredencoding())
     for line in proc.stdout:
         # format check of the bed file
         words = line.strip().split()

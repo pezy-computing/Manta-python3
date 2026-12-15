@@ -67,9 +67,9 @@ def getNodeRealCoreCount() :
         return ( len(physical_core_ids) * cpu_cores.pop() )
 
     elif platform.system().find("Darwin") > -1:
-        import subprocess
+        import locale,subprocess
         cmd=['sysctl', '-n', 'hw.physicalcpu']
-        proc=subprocess.Popen(cmd,shell=False,stdout=subprocess.PIPE)
+        proc=subprocess.Popen(cmd,shell=False,stdout=subprocess.PIPE, encoding=locale.getpreferredencoding())
         for line in proc.stdout :
             cpuCount=int(line.strip())
             break
@@ -103,9 +103,9 @@ def getNodeHyperthreadCoreCount():
         if cpuCount == 0: raise EstException("Can't estimate processor core count from %s" % (cname))
 
     elif platform.system().find("Darwin") > -1:
-        import subprocess
+        import locale,subprocess
         cmd=['sysctl', '-n', 'hw.logicalcpu']
-        proc=subprocess.Popen(cmd,shell=False,stdout=subprocess.PIPE)
+        proc=subprocess.Popen(cmd,shell=False,stdout=subprocess.PIPE,encoding=locale.getpreferredencoding())
         for line in proc.stdout :
             cpuCount=int(line.strip())
             break
@@ -148,9 +148,9 @@ def getNodeMemMb():
         except:
             raise EstException("Unexpected format in %s" % (mname))
     elif platform.system().find("Darwin") > -1:
-        import subprocess
+        import locale,subprocess
         cmd=['sysctl', '-n', 'hw.memsize']
-        proc=subprocess.Popen(cmd,shell=False,stdout=subprocess.PIPE)
+        proc=subprocess.Popen(cmd,shell=False,stdout=subprocess.PIPE,encoding=locale.getpreferredencoding())
         for line in proc.stdout :
             memMb=int(line.strip())/(1024*1024)
             break

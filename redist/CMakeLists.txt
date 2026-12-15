@@ -156,8 +156,8 @@ endif ()
 # pyflow
 #
 
-set(PYFLOW_PREFIX "pyflow-1.1.20")
-set(PYFLOW_DIR "${CMAKE_CURRENT_BINARY_DIR}/${PYFLOW_PREFIX}")
+set(PYFLOW_PREFIX "pyflow-feature-python3")
+set(PYFLOW_DIR "${CMAKE_CURRENT_BINARY_DIR}/${PYFLOW_PREFIX}/pyflow")
 set(PYFLOW_SCRIPT "${PYFLOW_DIR}/src/pyflow.py")
 
 set (PYFLOW_DEPENDS "${PYFLOW_SCRIPT}")

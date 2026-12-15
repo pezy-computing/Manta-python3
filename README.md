@@ -1,6 +1,8 @@
 Manta Structural Variant Caller
 ===============================
 
+Version: 1.6.0
+
 Manta calls structural variants (SVs) and indels from mapped
 paired-end sequencing reads. It is optimized for analysis of germline
 variation in small sets of individuals and somatic variation in

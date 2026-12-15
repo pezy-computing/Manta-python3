@@ -65,14 +65,14 @@ def getBamChromInfo(htsfileBin,bam) :
     return a map of [chrom_name]=(chrom_size,chrom_order), where chrom_order is zero-indexed
     """
 
-    import subprocess
+    import locale,subprocess
 
     cmd="\"%s\" -h \"%s\"" % (htsfileBin,bam)
 
     info = {}
     chromIndex=0
 
-    proc=subprocess.Popen(cmd,shell=True,stdout=subprocess.PIPE)
+    proc=subprocess.Popen(cmd,shell=True,stdout=subprocess.PIPE,encoding=locale.getpreferredencoding())
     for line in proc.stdout :
         if not line.startswith("@SQ") : continue
         w = line.strip().split('\t')
@@ -104,11 +104,11 @@ def getTabixChromSet(tabixBin, tabixFile) :
     """
     Return the set of chromosomes from any tabix-indexed file
     """
-    import subprocess
+    import locale,subprocess
 
     chromSet = set()
     tabixCmd = [tabixBin, "-l", tabixFile]
-    proc=subprocess.Popen(tabixCmd, stdout=subprocess.PIPE)
+    proc=subprocess.Popen(tabixCmd, stdout=subprocess.PIPE,encoding=locale.getpreferredencoding())
     for line in proc.stdout :
         chrom = line.strip()
         chromSet.add(chrom)

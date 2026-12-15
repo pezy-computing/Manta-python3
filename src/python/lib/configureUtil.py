@@ -41,7 +41,7 @@ def argToBool(x) :
     class FalseStrings :
         val = ("", "0", "false", "f", "no", "n", "off")
 
-    if isinstance(x, basestring) :
+    if isinstance(x, str) :
         return (x.lower() not in FalseStrings.val)
     return bool(x)
 
@@ -64,7 +64,7 @@ def pickleConfigSections(pickleConfigFile, configSections) :
     """
     import pickle
 
-    pickle.dump(configSections, open(pickleConfigFile, "w"))
+    pickle.dump(configSections, open(pickleConfigFile, "wb"))
 
 
 
@@ -77,7 +77,7 @@ def getConfigSections(pickleConfigFile) :
 
     if not os.path.isfile(pickleConfigFile) : return {}
 
-    return pickle.load(open(pickleConfigFile))
+    return pickle.load(open(pickleConfigFile, "rb"))
 
 
 
@@ -112,9 +112,9 @@ def dumpIniSections(iniFile,iniSections) :
     """
     convert iniSections object, expected to be a hash or hashes, into an iniFile
     """
-    from ConfigParser import SafeConfigParser
+    from configparser import ConfigParser
 
-    config = SafeConfigParser()
+    config = ConfigParser()
     config.optionxform=str
 
     def clean_value(v) :
@@ -136,11 +136,11 @@ def getIniSections(iniFile) :
     """
     parse the ini iniFile and return a hash of hashes
     """
-    from ConfigParser import SafeConfigParser
+    from configparser import ConfigParser
 
     if not os.path.isfile(iniFile) : return {}
 
-    config = SafeConfigParser()
+    config = ConfigParser()
     config.optionxform=str
     config.read(iniFile)
 
