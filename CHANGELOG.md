@@ -1,6 +1,6 @@
-## Unreleased
+## v2.0.0 - 2026-12-16
 
-This is an unofficial continuation of Illumina Manta v1.6.0 (GPLv3), ported to python3. It is not affiliated with Illumina.
+This is an unofficial continuation of Illumina Manta v1.6.0 (GPLv3), ported to python3. It is not affiliated with Illumina. The major version is increased to keep this python3 line apart from the Illumina releases; the SV and indel calling methods are unchanged from v1.6.0.
 
 ### Changed
 - Port the workflow and its scripts from python2 to python3
