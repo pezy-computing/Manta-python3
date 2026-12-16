@@ -211,7 +211,13 @@ corresponding subdirectories.
 
 ******************************************************************
 
-pyFlow 1.1.20
+pyFlow, python3 version (modified)
+
+pyFlow 1.1.20 supports python2 only, so this distribution bundles an
+unreleased python3 version of pyFlow instead: a GitHub archive of
+https://github.com/Illumina/pyflow at commit
+afd50cb77ff293769b7f4bdc1b3cbf5d56f512ee, with the python3 fixes listed
+in redist/README.md. It remains under the original pyFlow license:
 
 pyFlow - a lightweight parallel task engine
 
