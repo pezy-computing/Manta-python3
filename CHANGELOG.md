@@ -1,3 +1,20 @@
+## Unreleased
+
+This is an unofficial continuation of Illumina Manta v1.6.0 (GPLv3), ported to python3. It is not affiliated with Illumina.
+
+### Changed
+- Port the workflow and its scripts from python2 to python3
+  - Python 3.7 or later is required; python2 is no longer supported.
+  - Call-region chromosomes are processed in reference order, so `--callRegions` results do not vary between runs.
+- Replace the bundled pyFlow 1.1.20, which supports python2 only, with a python3 version of pyFlow
+  - Its python3 fixes are listed in `redist/README.md`.
+- Link libstdc++ dynamically when building with GCC, since `libstdc++.a` is often not installed (e.g. AlmaLinux 9)
+
+### Fixed
+- Fix the build when libdeflate is installed
+  - htslib is now configured without libdeflate, which Manta does not link.
+- Fix the build with boost 1.74 (e.g. Ubuntu 22.04)
+
 ## v1.6.0 - 2019-06-25
 
 ### Added
