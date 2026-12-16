@@ -23,8 +23,15 @@ cmake-modules-c99fd3 modified to show git describe --dirty
 
 ### pyflow
 
-GitHub archive of Illumina/pyflow commit afd50cb7 (python3 branch).
-`utcfromtimestamp()` has been replaced because on python 3.12+ its
-DeprecationWarning reaches the task wrapper's stderr, which pyflow
-treats as a task failure.
+GitHub archive of Illumina/pyflow commit afd50cb7 (python3 branch), with
+these python3 fixes:
+
+* `utcfromtimestamp()` has been replaced because on python 3.12+ its
+  DeprecationWarning reaches the task wrapper's stderr, which pyflow
+  treats as a task failure.
+* SGE mode: qsub/qstat output is read as text, `Thread.isAlive()`
+  (removed in python 3.9) is replaced, and the core and memory requests
+  use integer division.
+* `--mailTo` notification: `email.MIMEText` is imported from its
+  python3 location.
 
