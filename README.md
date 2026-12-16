@@ -6,8 +6,6 @@ v1.6.0 (GPLv3), ported to python3. It is not affiliated with Illumina.
 
 [IlluminaManta]:https://github.com/Illumina/manta
 
-Version: 1.6.0
-
 Manta calls structural variants (SVs) and indels from mapped
 paired-end sequencing reads. It is optimized for analysis of germline
 variation in small sets of individuals and somatic variation in
