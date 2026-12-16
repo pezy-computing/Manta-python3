@@ -1,6 +1,11 @@
 Manta Structural Variant Caller
 ===============================
 
+This is an unofficial continuation of [Illumina Manta][IlluminaManta]
+v1.6.0 (GPLv3), ported to python3. It is not affiliated with Illumina.
+
+[IlluminaManta]:https://github.com/Illumina/manta
+
 Version: 1.6.0
 
 Manta calls structural variants (SVs) and indels from mapped
